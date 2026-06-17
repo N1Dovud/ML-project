@@ -1,63 +1,68 @@
-# ML Coursework
+# Honey Bee Winter Mortality Prediction
 
-Short repository README for a machine learning coursework project.
+Machine Learning coursework project to predict winter mortality rates in honey bee colonies using a dataset from a scientific study. Includes data preprocessing, exploratory analysis, model training (Linear Regression, Random Forest, Gradient Boosting), and a Streamlit web interface.
 
-## Summary
-A small, reproducible ML project for coursework. Implements data preprocessing, model training, evaluation, and basic inference. Designed to be clear, modular, and easy to run locally.
+## Project Structure
 
-## Requirements
-- Python 3.8+
-- Recommended: create a virtual environment
-- Install dependencies:
 ```
+├── app.py                          # Streamlit app entry point
+├── pages/
+│   ├── Data_Exploration.py         # EDA: distributions, correlations, missing values
+│   ├── Preprocessing.py            # Preprocessed dataset overview and statistics
+│   ├── ModelTraining.py            # Load and evaluate trained models
+│   ├── Model_Evaluation.py         # Metrics, predicted vs actual, residual plots
+│   └── predict.py                  # Make predictions with user inputs
+├── data/
+│   └── 883eax2-sup-0002.xlsx      # Raw dataset (source: scientific publication)
+├── model.ipynb                     # Jupyter notebook: full pipeline from EDA to modeling
+├── requirements.txt                # Python dependencies
+├── *.pkl / *.npy                   # Saved models, preprocessor, and processed arrays
+└── README.md
+```
+
+## Getting Started
+
+```bash
+# Create and activate a virtual environment
 python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# macOS / Linux
-source .venv/bin/activate
+.venv\Scripts\activate        # Windows
+source .venv/bin/activate     # macOS / Linux
 
+# Install dependencies
 pip install -r requirements.txt
+
+# Launch the Streamlit app
+streamlit run app.py
 ```
 
-## Project structure
-- data/
-    - raw/           ← raw input files (not tracked)
-    - processed/     ← cleaned / split data
-- notebooks/       ← exploratory analysis and demos
-- src/             ← source code: preprocessing, models, utils
-- scripts/         ← CLI scripts: train.py, evaluate.py, infer.py
-- experiments/     ← checkpoints and logs
-- requirements.txt
-- README.md
+## Dataset
 
-## Data
-Place raw dataset files in data/raw/. Expected format: CSV with a header; include README in data/raw describing columns. A preprocessing step (src/preprocess.py) converts raw → data/processed.
+The dataset (`data/883eax2-sup-0002.xlsx`) is sourced from supporting information of a published study on honey bee colony winter mortality. It contains features such as:
+
+- **Ordinal:** Age, Beekeeping experience, Bee population size, Apiary size, etc.
+- **Binary:** Qualification, Training, Varroa mites, Queen problems, diseases, etc.
+- **Categorical:** Activity type, Country, Bee breed, Management practice, etc.
+- **Target:** `Winter_mortality` — continuous mortality rate
+
+## Models Trained
+
+| Model                | File                    |
+|----------------------|-------------------------|
+| Linear Regression    | `lr_model.pkl`          |
+| Random Forest        | `rf_best_model.pkl`     |
+| Gradient Boosting    | `gb_best_model.pkl` / `best_model.pkl` |
+
+All models are evaluated on held-out validation and test sets using RMSE, MAE, and R².
 
 ## Usage
-Train:
-```
-python scripts/train.py --config configs/train.yaml --output experiments/run1
-```
-Evaluate:
-```
-python scripts/evaluate.py --checkpoint experiments/run1/checkpoint.pt --data data/processed/test.csv
-```
-Infer:
-```
-python scripts/infer.py --checkpoint experiments/run1/checkpoint.pt --input path/to/input.csv --output predictions.csv
-```
 
-## Configuration & reproducibility
-- Use config files in configs/ to control hyperparameters.
-- Set random seeds in configs for reproducible runs.
-- Save a copy of the config beside each experiment output.
+- **Explore data:** Open the app → *Data Exploration* page
+- **View preprocessed data:** *Preprocessing* page
+- **Compare models:** *ModelTraining* or *Model_Evaluation* pages
+- **Make predictions:** *Predict Winter Mortality* page — fill in feature values and get a prediction from the best model
 
-## Contributing
-- Follow simple, documented changes.
-- Add tests for new functionality (tests/).
-- Open an issue or PR with a clear description.
+To re-run the full pipeline from scratch, execute the cells in `model.ipynb`.
 
-## License
-Add a LICENSE file to specify terms (e.g., MIT).
+## Requirements
 
-For questions, run the relevant notebook in notebooks/ or inspect scripts/ for usage examples.
+Python 3.8+ and packages listed in `requirements.txt` (pandas, numpy, scikit-learn, streamlit, xgboost, lightgbm, catboost, plotly, etc.).
